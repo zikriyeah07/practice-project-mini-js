@@ -1,0 +1,80 @@
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  color: #333;
+}
+
+#buttonContainer {
+  position: fixed; /* 👈 fix buttons at top */
+  top: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 1000; /* ensure above headings */
+}
+
+#headings {
+  margin-top: 100px; /* 👈 space so buttons don't overlap */
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  color: #2c3e50;
+  transition: all 0.3s ease;
+  max-height: 70vh; /* 👈 prevents buttons from moving */
+  overflow-y: auto; /* scroll if too many h1s */
+  width: 80%;
+}
+
+#headings h1 {
+  margin: 5px 0;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1e90ff;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1e90ff;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #0077e6;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#stopButton {
+  background: #ff4d4d;
+}
+
+#stopButton:hover {
+  background: #cc0000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

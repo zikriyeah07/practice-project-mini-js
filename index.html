@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="buttonContainer">
+  <button id="startButton">Start</button>
+  <button id="stopButton">Stop</button>
+</div>
+<div id="headings">Chai Aur Genzic</div>
+
+    <script>
+      let intervalId = null;
+
+      const startButton = document.getElementById("startButton");
+      const stopButton = document.getElementById("stopButton");
+
+      startButton.addEventListener("click", function () {
+        if (!intervalId) {
+          intervalId = setInterval(function () {
+            document.getElementById("headings");
+            let h1 = document.createElement("h1");
+            h1.textContent = "Genzic";
+            document.getElementById("headings").appendChild(h1);
+          }, 1000);
+        }
+      });
+      stopButton.addEventListener("click", function () {
+        clearInterval(intervalId);
+        intervalId = null; // Reset intervalId to allow restarting
+      });
+    </script>
+  </body>
+</html>
